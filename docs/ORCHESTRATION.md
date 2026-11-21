@@ -368,7 +368,11 @@ this note is the full handoff. Update the "Status" section as work proceeds.
   VLC unseen and unheard and the position ran on; the phone player now detaches Now Playing on
   `.background` and attaches it again on `.active`. Owner: works. **Captions:** CC1-CC4 listed;
   the text is small on a phone and was hidden under the controls' dimming; the owner is fine with
-  the size (no change). Delete of 3774 still to do. Not done: a call or Siri interruption.
+  the size (no change). **Delete:** the owner deleted 3774 from the phone without re-record; by
+GET it left the recordings list and sits in the `Deleted` group with `AUTOEXP` (as tvOS deletes
+did, M5-1; recoverable from mythfrontend until it expires). **Milestone 6 is complete.** Not done:
+a call or Siri interrupting playback (the audio fix covers it in principle), an iPad, and an
+App Store build.
 - **Nominated recording for M6-7** (owner, 2026-11-21: "pick any Pawn Stars episode", may be
   deleted at the end): recording id **3774**, *Pawn Stars*, "Man. Make. Fire." (DEFY, recorded
   2026-11-16 06:00 UTC, group Default). Found by GET: two breaks (13:54-15:54, 30:06-30:30), not

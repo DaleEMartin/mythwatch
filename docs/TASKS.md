@@ -328,7 +328,7 @@ only (no armv7), as was done for tvOS (owner, 2026-11-17: "get rid of zvbi"). Ch
 symbols and the same public symbols as VideoLAN's binary; update `docs/VLCKIT.md`,
 `THIRD_PARTY_NOTICES.md` and `Tools/fetch-vlckit.sh`. **Done 2026-11-21** (`fetch-vlckit.sh` removed).
 
-### M6-7 On the owner's iPhone — owner present
+### M6-7 On the owner's iPhone — owner present (done 2026-11-21; see ORCHESTRATION.md)
 Install a Debug build; run the manual acceptance list below on the phone (items 1-7, 9-10), plus:
 lock the phone mid-playback (paused, position saved), lock-screen controls, rotation, a call or
 Siri interrupting playback.

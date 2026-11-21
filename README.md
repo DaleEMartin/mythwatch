@@ -17,8 +17,8 @@ state.
 - VoiceOver labels, Reduce Motion and large text are supported.
 
 An iPhone and iPad version is being built in the same project (the **MythwatchPhone** scheme;
-`docs/TASKS.md` Milestone 6). It has the same screens and player, laid out for touch, and has not
-yet been tried on a real iPhone.
+`docs/TASKS.md` Milestone 6). It has the same screens and player, laid out for touch, and has been
+tried on one iPhone against the owner's backend; not yet on a real iPad.
 
 ## Requirements
 
