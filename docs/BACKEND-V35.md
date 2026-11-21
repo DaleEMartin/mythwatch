@@ -342,6 +342,8 @@ Every write capability is implemented: watched (under `.recordings`), `.resumePo
 
 ## Known differences in later versions (for whoever writes the next adapter)
 
+The recipe for a new version is `docs/ADDING-A-BACKEND-VERSION.md`.
+
 Comparing `fixes/35` with `master` (v37-Pre): `Myth/LoginUser` and `Myth/GetUsers` are added;
 the HLS `Content/*LiveStream` calls are removed; `Dvr/GetRecordedList` and `Dvr/GetRecGroupList`
 gain parameters; `Video/*` signatures change. Run

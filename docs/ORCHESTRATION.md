@@ -373,6 +373,9 @@ GET it left the recordings list and sits in the `Deleted` group with `AUTOEXP` (
 did, M5-1; recoverable from mythfrontend until it expires). **Milestone 6 is complete.** Not done:
 a call or Siri interrupting playback (the audio fix covers it in principle), an iPad, and an
 App Store build.
+- **Recipe for other MythTV versions** (owner, 2026-11-21): `docs/ADDING-A-BACKEND-VERSION.md`,
+  linked from CLAUDE.md, SPEC §4, README and BACKEND-V35.md. Give it to any agent asked to support
+  a version other than v35.
 - **TestFlight wanted eventually** (owner, 2026-11-21): planned as Milestone 7 in `TASKS.md`,
   not scheduled. M7-1 holds the owner's decisions (LGPL, internal or external testers, the name).
 - **Nominated recording for M6-7** (owner, 2026-11-21: "pick any Pawn Stars episode", may be

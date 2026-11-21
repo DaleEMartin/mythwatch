@@ -1,7 +1,8 @@
 # Working rules for Mythwatch
 
 Mythwatch is a native Apple TV client for MythTV. Before changing anything, read `docs/SPEC.md`
-and the task you were given in `docs/TASKS.md`. For backend work also read `docs/BACKEND-V35.md`.
+and the task you were given in `docs/TASKS.md`. For backend work also read `docs/BACKEND-V35.md`. **To support another MythTV version, follow
+`docs/ADDING-A-BACKEND-VERSION.md`** (the recipe, step by step).
 
 **If you are the orchestrating session** (started by the owner in this directory, not a subagent
 given one task): read `docs/ORCHESTRATION.md` first. It holds the project status and how to run tasks.

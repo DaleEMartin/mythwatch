@@ -325,12 +325,19 @@ applied to each request before sending. It throws `BackendError` only, mapped as
 
 ### Adding a backend version (the procedure the seam exists for)
 
-1. Add target `MythBackendVNN` depending on `MythwatchBackend` and `MythwatchDomain`.
-2. Implement `BackendAdapterFactory` and the ports. Copy from the nearest version; do not share
-   DTOs between version targets until three versions exist.
-3. Capture fixtures from a live backend of that version with `Tools/capture-fixtures.sh`.
-4. Make the shared conformance suite (section 9) pass for the new adapter.
-5. Register the factory in the app's composition root.
+The full recipe, with the checks and the live-backend rules, is `docs/ADDING-A-BACKEND-VERSION.md`.
+In short:
+
+1. Diff the new version's services API against v35; if nothing the adapter uses changed, widen
+   `V35AdapterFactory.supports` instead of adding a target.
+2. Write `docs/BACKEND-VNN.md` (the wire contract) first.
+3. Add target `MythBackendVNN` depending on `MythwatchBackend` and `MythwatchDomain`, and update
+   §2 and `Tools/check-deps.sh`.
+4. Capture and sanitise fixtures with `Tools/capture-fixtures.sh` (GET only).
+5. Implement `BackendAdapterFactory` and the ports, tests first. Copy from the nearest version; do
+   not share DTOs between version targets until three versions exist.
+6. Make the shared conformance suite (section 9) pass for the new adapter.
+7. Register the factory in the composition root and add the product to both app targets.
 
 ## 5. Playback (`MythwatchPlayback`)
 
