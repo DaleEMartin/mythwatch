@@ -335,6 +335,40 @@ Siri interrupting playback.
 
 ---
 
+## Milestone 7: TestFlight
+
+Wanted by the owner "eventually" (2026-11-21). Not scheduled; every task needs the owner, because
+each one uses their Apple Developer account or publishes a build.
+
+### M7-1 Decide before uploading — owner
+- **LGPL and the App Store** (docs/VLCKIT.md, ORCHESTRATION "Open risks"). TestFlight is Apple
+  distribution too. The usual practice (VLC itself is on the store) is a dynamically linked,
+  replaceable framework, the notices, and a source offer; the owner decides whether that is enough.
+- **Who tests:** internal testers only (no Apple review) or external (beta review, needs a
+  privacy policy URL and test notes). A reviewer has no MythTV backend: external testing needs a
+  way to see the app work, such as a demo mode in Release builds, which today has none.
+- **Name and listing:** the App Store name "Mythwatch" must be free; one record for both apps
+  (same bundle id `com.daleemartin.Mythwatch`, universal purchase).
+
+### M7-2 Release readiness — Sonnet
+- Shrink the tvOS icon and Top Shelf images (6.5 MB, mostly the scanline texture) and give the
+  iPhone icon a proper 1024 export from the vector sketch.
+- `THIRD_PARTY_NOTICES.md`: reproduce the BSD, MIT, ISC, libpng and zlib notice texts of the
+  libraries inside VLCKit (named, not reproduced, today).
+- Version and build numbers: one marketing version for both apps; a build number that goes up
+  with every upload (a script or an agreed rule).
+- Privacy manifest (`PrivacyInfo.xcprivacy`) for both apps; export compliance key
+  (`ITSAppUsesNonExemptEncryption = NO`: the app uses no encryption beyond the system's).
+- Release builds of both schemes succeed, contain no `MythwatchTestSupport` symbol (`nm`), and
+  embed the zvbi-free VLCKit.
+
+### M7-3 First upload — owner present
+App Store Connect record; Release archives of both apps (`xcodebuild archive`, then export with
+App Store Connect distribution); upload; add the owner as an internal tester; install from
+TestFlight on the iPhone and the Apple TV and repeat the manual acceptance items 1-3 on each.
+
+---
+
 ## Manual acceptance (end of M4, repeated at M5)
 
 On a real Apple TV against the owner's backend:

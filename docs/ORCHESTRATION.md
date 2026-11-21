@@ -373,6 +373,8 @@ GET it left the recordings list and sits in the `Deleted` group with `AUTOEXP` (
 did, M5-1; recoverable from mythfrontend until it expires). **Milestone 6 is complete.** Not done:
 a call or Siri interrupting playback (the audio fix covers it in principle), an iPad, and an
 App Store build.
+- **TestFlight wanted eventually** (owner, 2026-11-21): planned as Milestone 7 in `TASKS.md`,
+  not scheduled. M7-1 holds the owner's decisions (LGPL, internal or external testers, the name).
 - **Nominated recording for M6-7** (owner, 2026-11-21: "pick any Pawn Stars episode", may be
   deleted at the end): recording id **3774**, *Pawn Stars*, "Man. Make. Fire." (DEFY, recorded
   2026-11-16 06:00 UTC, group Default). Found by GET: two breaks (13:54-15:54, 30:06-30:30), not
