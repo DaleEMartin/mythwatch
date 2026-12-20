@@ -394,8 +394,12 @@ App Store build.
   the backup disk (and by the backend itself). The four MythTV holds were released and not put back.
   Live read-only suite passes against it (`probeSucceedsAndReportsASupportedVersion` replaces the
   check for major 35). Live data corrected two `[source]` readings in "MythTV v36": movies still send
-  `<year>-01-01` (stored), and `StatusName` is still the readable name. Only GETs were sent. Not yet
-  done: the app on a device against v36, and writes on a nominated recording.
+  `<year>-01-01` (stored), and `StatusName` is still the readable name. Only GETs were sent. The build from
+  `edeb193` (Debug, `devicectl`) is installed on the owner's Apple TV and iPhone. **Checked by the
+  owner on the Apple TV:** Test Connection finds v36.0, the library loads, playback works. (Before
+  that, the old v35-only build kept working on a session opened before the upgrade and played Jimmy
+  Kimmel, saving its place through the v35 write path; Test Connection refused v36.0 as designed.)
+  Not yet done: the iPhone check, and deliberate write checks on a nominated recording.
 - **TestFlight wanted eventually** (owner, 2026-11-21): planned as Milestone 7 in `TASKS.md`,
   not scheduled. M7-1 holds the owner's decisions (LGPL, internal or external testers, the name).
 - **Nominated recording for M6-7** (owner, 2026-11-21: "pick any Pawn Stars episode", may be

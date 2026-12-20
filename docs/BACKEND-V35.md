@@ -376,7 +376,7 @@ Settings, a port change); not planned. Service exceptions whose text starts `For
 the probe parses the version as `v36.0`; `V35LiveContractTests` passes (266 recordings listed in
 0.28 s, a single fetch matches its list entry, commercial breaks in order, the stream URL answers a
 ranged GET with 206 and `video/mp2t`); no recording was in progress, so that comparison did not
-run. Still `[verify]`: the app connecting and playing on a device, and the writes (watched,
+run. The owner checked the app on the Apple TV the same evening: it connects, lists and plays. Still `[verify]`: the iPhone app, and deliberate checks of the writes (watched,
 position, bookmark, delete), which wait for a recording the owner nominates.
 
 ## Known differences in later versions (for whoever writes the next adapter)
