@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Mythwatch has only been tested with MythTV v35.0 on Debian, MPEG-2 recordings and an
+        Mythwatch has only been tested with MythTV v35.0 and v36.0 on Debian, MPEG-2 recordings and an
         Apple TV HD. Reports from other setups are useful; please say what yours is.
   - type: textarea
     id: what
@@ -18,14 +18,14 @@ body:
     id: mythtv
     attributes:
       label: MythTV version
-      description: As shown in mythfrontend or by `mythbackend --version`, e.g. v35.0.
+      description: As shown in mythfrontend or by `mythbackend --version`, e.g. v36.0.
     validations:
       required: true
   - type: input
     id: os
     attributes:
       label: Backend operating system
-      placeholder: e.g. Debian 12
+      placeholder: e.g. Debian 13
     validations:
       required: true
   - type: input

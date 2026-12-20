@@ -34,7 +34,7 @@ tried on one iPhone against the owner's backend; not yet on a real iPad.
 Mythwatch is a personal project, built for and tested against one setup. It may well work more
 widely, but this is all that has been tried:
 
-- **Backend:** MythTV **v35.0** on **Debian**: a single master backend whose services API has no
+- **Backend:** MythTV **v35.0** and **v36.0** on **Debian**: a single master backend whose services API has no
   password.
 - **Recordings:** over-the-air ATSC recordings, all **MPEG-2** (1080i, AC-3 audio) in `.ts` and
   `.mpg` files. VLCKit should also play H.264 and HEVC recordings, but none have been tried.
