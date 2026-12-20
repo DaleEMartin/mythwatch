@@ -77,11 +77,12 @@ private func differingFields(_ a: Recording, _ b: Recording) -> [String] {
     .enabled(if: liveBackendSetting() != nil, "MYTHWATCH_LIVE_BACKEND is not set"),
     .serialized)
 struct V35LiveContractTests {
-    @Test func probeSucceedsAndReportsVersion35() async throws {
+    /// The adapter serves v35 and v36 (BACKEND-V35.md, "MythTV v36").
+    @Test func probeSucceedsAndReportsASupportedVersion() async throws {
         let ctx = try LiveContext()
         let info = try await BackendProbe(transport: ctx.transport).probe(ctx.connection)
         print("LIVE probe: version \(info.version.raw), host name present: \(info.hostName != nil)")
-        #expect(info.version.major == 35)
+        #expect(V35AdapterFactory().supports(info.version))
     }
 
     @Test func listHasRecordingsWithUniqueIDs() async throws {

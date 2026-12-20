@@ -389,6 +389,13 @@ App Store build.
   any backend except GETs (version and schedule checks over SSH). **After the upgrade:** run
   the live read-only suite against it, settle the `[verify]` list in "MythTV v36", check the app
   connects, and do any write only on a recording the owner nominates.
+- **Owner's backend upgraded to v36** (2026-12-19, by the owner, with directions from the session):
+  `v36.0` from deb-multimedia `stable-backports`, schema 1384 to 1385, database backed up first to
+  the backup disk (and by the backend itself). The four MythTV holds were released and not put back.
+  Live read-only suite passes against it (`probeSucceedsAndReportsASupportedVersion` replaces the
+  check for major 35). Live data corrected two `[source]` readings in "MythTV v36": movies still send
+  `<year>-01-01` (stored), and `StatusName` is still the readable name. Only GETs were sent. Not yet
+  done: the app on a device against v36, and writes on a nominated recording.
 - **TestFlight wanted eventually** (owner, 2026-11-21): planned as Milestone 7 in `TASKS.md`,
   not scheduled. M7-1 holds the owner's decisions (LGPL, internal or external testers, the name).
 - **Nominated recording for M6-7** (owner, 2026-11-21: "pick any Pawn Stars episode", may be

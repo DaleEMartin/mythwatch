@@ -212,9 +212,10 @@ private func listPage(rows: [Any]) throws -> ProgramListDTO {
         #expect(movie.artwork.isEmpty)
     }
 
-    /// v36 no longer sends `<year>-01-01` for a year-only movie: `Airdate` is null and the year
-    /// is in the new `ReleaseYear`; `Recording.StatusName` became a short code (BACKEND-V35.md,
-    /// "MythTV v36"). Neither is read, so the row maps with no air date.
+    /// v36's serialiser no longer makes up `<year>-01-01` for a movie with no stored air date:
+    /// `Airdate` is then null, with the year in the new `ReleaseYear`, which is not read
+    /// (BACKEND-V35.md, "MythTV v36"). Such a row maps with no air date. A `StatusName` the
+    /// adapter has never seen is ignored too.
     @Test func v36MovieRowWithReleaseYearAndNoAirdate() throws {
         let r = try mappedEdited { row in
             row["Airdate"] = NSNull()

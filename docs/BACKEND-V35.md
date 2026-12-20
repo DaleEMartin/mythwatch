@@ -352,8 +352,8 @@ mythtv/programs/mythbackend/servicesv2 mythtv/libs/libmythbase/http` (fixes/36 a
 | --- | --- |
 | `Myth/GetBackendInfo`, `Myth/GetHostName` (probe) | unchanged |
 | `Dvr/GetRecordedList`, `Dvr/GetRecorded` (parameters and reply) | unchanged, except the two rows below |
-| `Program.Airdate` | **meaning changed**: no longer filled with `<year>-01-01` when there is no original air date but a release year; it is then absent/null, and the year is in a new `Program.ReleaseYear` (int). A year-only movie therefore has `originalAirDate` nil on v36 and the screens show the recorded day instead of 1 January. The domain has no year field, so `ReleaseYear` is not read |
-| `Recording.StatusName` | changed from the enum name (`Recorded`) to `RecStatus::toString`'s short code (`R`, or the numeric id for in-progress states). Not read by the adapter |
+| `Program.Airdate` | the serialiser no longer fills it with `<year>-01-01` when there is no original air date but a release year, and adds `Program.ReleaseYear` (int, not read; the domain has no year field) [source]. **Live (v36.0, 2026-12-19):** the four movies still send `<year>-01-01` together with `ReleaseYear` (stored in the database, it seems), so nothing changed on screen for them. A movie with no stored air date would map to `originalAirDate` nil, and the screens would show its recorded day |
+| `Recording.StatusName` | now built with `RecStatus::toString(status, recType)`, the readable (translated) name: `Recorded` [live], `Recording`, `Will Record`. Not read by the adapter |
 | `Dvr/GetRecordedCommBreak`, `GetLastPlayPos`, `SetLastPlayPos`, `SetSavedBookmark`, `UpdateRecordedWatchedStatus`, `DeleteRecording` | unchanged |
 | `Content/GetRecording`, `Content/GetImageFile` (media URLs) | unchanged |
 | Error replies | unchanged, plus HTTP 401 and 403 (below) |
@@ -371,10 +371,13 @@ connect (the probe gets `.http(401, …)`). Supporting it would be a new feature
 Settings, a port change); not planned. Service exceptions whose text starts `Forbidden:` now reply
 403 instead of 400; none of the adapter's calls throw one.
 
-Still `[verify]` (settle once the owner's backend runs v36, recipe steps 3 and 7): the version
-string the Debian package reports and that the probe parses; the live read-only suite
-(`V35LiveContractTests`) against v36; a v36 capture of the fixtures (only to check the table
-above, not committed unless it shows a difference); writes only on a recording the owner nominates.
+**Live checks on v36** (owner's backend upgraded from 35 to `v36.0`, Debian package
+`1:36.0+fixes20261120.git06deafa-dmo1~bpo13+1`, schema 1384 to 1385, 2026-12-19; GETs only):
+the probe parses the version as `v36.0`; `V35LiveContractTests` passes (266 recordings listed in
+0.28 s, a single fetch matches its list entry, commercial breaks in order, the stream URL answers a
+ranged GET with 206 and `video/mp2t`); no recording was in progress, so that comparison did not
+run. Still `[verify]`: the app connecting and playing on a device, and the writes (watched,
+position, bookmark, delete), which wait for a recording the owner nominates.
 
 ## Known differences in later versions (for whoever writes the next adapter)
 
