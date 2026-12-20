@@ -236,7 +236,7 @@ public protocol BackendAdapter: Sendable {
 }
 
 public protocol BackendAdapterFactory: Sendable {
-    var name: String { get }                                   // "MythTV v35"
+    var name: String { get }                                   // "MythTV v35 and v36"
     func supports(_ version: BackendVersion) -> Bool
     func makeAdapter(connection: BackendConnection, version: BackendVersion,
                      transport: any HTTPTransport) -> any BackendAdapter
@@ -257,7 +257,7 @@ public struct BackendProbe: Sendable {
 
 public struct ConnectedBackend: Sendable {
     public let info: BackendInfo; public let adapter: any BackendAdapter
-    public let adapterName: String      // the factory's `name`, "MythTV v35"
+    public let adapterName: String      // the factory's `name`, "MythTV v35 and v36"
 }  // public init(info:adapter:adapterName:)
 
 public struct BackendConnector: Sendable {                      // probe + resolve + make

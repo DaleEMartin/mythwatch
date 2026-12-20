@@ -376,6 +376,19 @@ App Store build.
 - **Recipe for other MythTV versions** (owner, 2026-11-21): `docs/ADDING-A-BACKEND-VERSION.md`,
   linked from CLAUDE.md, SPEC §4, README and BACKEND-V35.md. Give it to any agent asked to support
   a version other than v35.
+- **MythTV v36 support, written ahead of the backend upgrade** (2026-12-19, direct Opus session with
+  the owner). The owner's backend (Debian 13, MythTV from deb-multimedia) will be upgraded; deb-multimedia's
+  `stable-backports` offers 36 (`1:36.0+fixes20261120.git06deafa`), and it runs 35 until the
+  owner upgrades. Recipe step 0: every call and key the adapter uses is unchanged in `fixes/36`,
+  so **the owner chose to widen the v35 adapter** rather than add `MythBackendV36`.
+  `V35AdapterFactory` accepts majors 35 and 36 and is named "MythTV v35 and v36". The one change in
+  meaning: v36 sends no `<year>-01-01` `Airdate` for year-only movies (new `ReleaseYear`, not read);
+  v36's optional API login (`APIAuthReqd`, off by default) is not supported. Both are in
+  `BACKEND-V35.md` "MythTV v36". Tests: factory cases for v36 and v37, and two mapper tests for v36
+  rows (these passed before the change: the mapper already handled v36's shape). Nothing was sent to
+  any backend except GETs (version and schedule checks over SSH). **After the upgrade:** run
+  the live read-only suite against it, settle the `[verify]` list in "MythTV v36", check the app
+  connects, and do any write only on a recording the owner nominates.
 - **TestFlight wanted eventually** (owner, 2026-11-21): planned as Milestone 7 in `TASKS.md`,
   not scheduled. M7-1 holds the owner's decisions (LGPL, internal or external testers, the name).
 - **Nominated recording for M6-7** (owner, 2026-11-21: "pick any Pawn Stars episode", may be

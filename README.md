@@ -23,7 +23,8 @@ tried on one iPhone against the owner's backend; not yet on a real iPad.
 ## Requirements
 
 - An Apple TV running **tvOS 26** or later.
-- A **MythTV v35** backend reachable from the Apple TV (the services API, port 6544 by default).
+- A **MythTV v35 or v36** backend reachable from the Apple TV (the services API, port 6544 by
+  default). v36 support is written from the MythTV source and not yet tried on a real v36 backend.
   Other MythTV versions are refused with a message saying so; see "Adding a backend version".
 - To build: a Mac with **Xcode 27** (Swift 6 language mode). Package tests run on macOS 15 or
   later.
@@ -40,8 +41,8 @@ widely, but this is all that has been tried:
 - **Apple TV:** an **Apple TV HD** (the oldest model tvOS 26 runs on) with tvOS 26.6, and the
   tvOS simulator. Not tried on an Apple TV 4K.
 
-Not supported: MythTV versions other than v35 (refused with a message saying so), backends that
-ask for a password, Live TV, and the Videos library.
+Not supported: MythTV versions other than v35 and v36 (refused with a message saying so), backends
+that ask for a password (including v36 with its API login setting `APIAuthReqd` turned on), Live TV, and the Videos library.
 
 ## Building
 
@@ -94,7 +95,7 @@ the `MythwatchKit` Swift package:
 | --- | --- |
 | `MythwatchDomain` | Recordings, shows, positions and the service protocols ("ports") |
 | `MythwatchBackend` | The HTTP transport, version probe, and the adapter registry |
-| `MythBackendV35` | The MythTV v35 adapter: the only code that knows v35 endpoints and JSON |
+| `MythBackendV35` | The MythTV v35 adapter, which also serves v36: the only code that knows v35 endpoints and JSON |
 | `MythwatchPlayback` | Playback sessions, resume, and commercial skipping, over a `PlayerEngine` |
 | `MythwatchFeatures` | View models and the app's composition |
 | `MythwatchTestSupport` | Fakes, fixtures, the demo backend, and the adapter conformance suite |

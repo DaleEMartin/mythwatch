@@ -338,13 +338,49 @@ Every read goes through one helper (`V35Client`): `Accept: application/json`; HT
 
 `.recordings`, `.resumePosition`, `.bookmarks`, `.commercialBreaks`, `.deleteRecording`.
 Every write capability is implemented: watched (under `.recordings`), `.resumePosition` and `.bookmarks` as of M3-5, `.deleteRecording` as of M5-1. `liveTV` and `videoLibrary` are nil.
-`supports(version)` is true for `major == 35` only.
+`supports(version)` is true for `major == 35` or `major == 36` (see "MythTV v36" below).
+
+## MythTV v36
+
+Decided 2026-12-19 (owner): **the v35 adapter also serves v36**; no `MythBackendV36` target
+(recipe step 0, "nothing the adapter uses changed"). The factory's `name` is
+"MythTV v35 and v36". Compared with `git diff origin/fixes/35 origin/fixes/36 --
+mythtv/programs/mythbackend/servicesv2 mythtv/libs/libmythbase/http` (fixes/36 at `c41447abdc`,
+2026-12-12) [source]:
+
+| Call or key the adapter uses | v36 |
+| --- | --- |
+| `Myth/GetBackendInfo`, `Myth/GetHostName` (probe) | unchanged |
+| `Dvr/GetRecordedList`, `Dvr/GetRecorded` (parameters and reply) | unchanged, except the two rows below |
+| `Program.Airdate` | **meaning changed**: no longer filled with `<year>-01-01` when there is no original air date but a release year; it is then absent/null, and the year is in a new `Program.ReleaseYear` (int). A year-only movie therefore has `originalAirDate` nil on v36 and the screens show the recorded day instead of 1 January. The domain has no year field, so `ReleaseYear` is not read |
+| `Recording.StatusName` | changed from the enum name (`Recorded`) to `RecStatus::toString`'s short code (`R`, or the numeric id for in-progress states). Not read by the adapter |
+| `Dvr/GetRecordedCommBreak`, `GetLastPlayPos`, `SetLastPlayPos`, `SetSavedBookmark`, `UpdateRecordedWatchedStatus`, `DeleteRecording` | unchanged |
+| `Content/GetRecording`, `Content/GetImageFile` (media URLs) | unchanged |
+| Error replies | unchanged, plus HTTP 401 and 403 (below) |
+
+Additions the adapter ignores: `Myth/LoginUser`, `Myth/GetUsers`, new parameters on
+`GetOldRecordedList`, `GetUpcomingList`, `GetRecGroupList`, `BackendStatus.HostName/SourceVer/
+SourcePath`, `VideoMetadataInfo.Category`.
+
+**Optional API login.** v36 adds the setting `APIAuthReqd` (`NONE`, the default; `REMOTE`; `ALL`).
+When it requires a login, every services call except `Myth/LoginUser` and
+`Myth/GetConnectionInfo` without a valid session token (`Authorization` header or
+`authorization` query) gets **HTTP 401** "Invalid authorization token"; a token sent while the
+setting is `NONE` is still checked. Mythwatch has no login, so with `REMOTE` or `ALL` it cannot
+connect (the probe gets `.http(401, …)`). Supporting it would be a new feature (a password in
+Settings, a port change); not planned. Service exceptions whose text starts `Forbidden:` now reply
+403 instead of 400; none of the adapter's calls throw one.
+
+Still `[verify]` (settle once the owner's backend runs v36, recipe steps 3 and 7): the version
+string the Debian package reports and that the probe parses; the live read-only suite
+(`V35LiveContractTests`) against v36; a v36 capture of the fixtures (only to check the table
+above, not committed unless it shows a difference); writes only on a recording the owner nominates.
 
 ## Known differences in later versions (for whoever writes the next adapter)
 
 The recipe for a new version is `docs/ADDING-A-BACKEND-VERSION.md`.
 
-Comparing `fixes/35` with `master` (v37-Pre): `Myth/LoginUser` and `Myth/GetUsers` are added;
+For v36 see "MythTV v36" above. Comparing `fixes/35` with `master` (v37-Pre): `Myth/LoginUser` and `Myth/GetUsers` are added;
 the HLS `Content/*LiveStream` calls are removed; `Dvr/GetRecordedList` and `Dvr/GetRecGroupList`
 gain parameters; `Video/*` signatures change. Run
 `git diff origin/fixes/35 master -- mythtv/programs/mythbackend/servicesv2` in the MythTV checkout.

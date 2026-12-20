@@ -2,13 +2,15 @@ import Foundation
 import MythwatchBackend
 import MythwatchDomain
 
-/// The adapter for MythTV 35.x. The app registers `V35AdapterFactory` in its composition root.
+/// The adapter for MythTV 35.x and 36.x. v36 uses the same calls and JSON keys as v35
+/// (docs/BACKEND-V35.md, "MythTV v36"), so one adapter serves both. The app registers
+/// `V35AdapterFactory` in its composition root.
 public struct V35AdapterFactory: BackendAdapterFactory {
     public init() {}
 
-    public var name: String { "MythTV v35" }
+    public var name: String { "MythTV v35 and v36" }
 
-    public func supports(_ version: BackendVersion) -> Bool { version.major == 35 }
+    public func supports(_ version: BackendVersion) -> Bool { version.major == 35 || version.major == 36 }
 
     public func makeAdapter(
         connection: BackendConnection, version: BackendVersion, transport: any HTTPTransport

@@ -212,6 +212,28 @@ private func listPage(rows: [Any]) throws -> ProgramListDTO {
         #expect(movie.artwork.isEmpty)
     }
 
+    /// v36 no longer sends `<year>-01-01` for a year-only movie: `Airdate` is null and the year
+    /// is in the new `ReleaseYear`; `Recording.StatusName` became a short code (BACKEND-V35.md,
+    /// "MythTV v36"). Neither is read, so the row maps with no air date.
+    @Test func v36MovieRowWithReleaseYearAndNoAirdate() throws {
+        let r = try mappedEdited { row in
+            row["Airdate"] = NSNull()
+            row["ReleaseYear"] = 1978
+            row["CatType"] = "movie"
+            var rec = row["Recording"] as? [String: Any] ?? [:]
+            rec["StatusName"] = "R"
+            row["Recording"] = rec
+        }
+        #expect(r.originalAirDate == nil)
+        #expect(r.kind == .movie)
+        #expect(r.title == One.title)
+    }
+
+    @Test func v36AirdateIsStillReadWhenPresent() throws {
+        let r = try mappedEdited { $0["Airdate"] = "1994-11-17"; $0["ReleaseYear"] = 0 }
+        #expect(r.originalAirDate == CalendarDay(year: 1994, month: 11, day: 17))
+    }
+
     @Test func nullArtworkFixture() throws {
         #expect(try mapped(fixture: "recorded-one-artwork-null").artwork.isEmpty)
     }

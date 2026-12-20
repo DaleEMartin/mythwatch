@@ -734,10 +734,12 @@ struct WriteCase: CustomTestStringConvertible, Sendable {
 struct V35FactoryTests {
     let factory = V35AdapterFactory()
 
-    @Test func name() { #expect(factory.name == "MythTV v35") }
+    @Test func name() { #expect(factory.name == "MythTV v35 and v36") }
 
+    /// v36 uses the same calls and keys as v35 (BACKEND-V35.md, "MythTV v36").
     @Test(arguments: [("v35.0", true), ("v35.1", true), ("v35.0-12-gabcdef", true),
-                      ("v34.0", false), ("v36.0", false), ("v37-Pre-676-g5474cf09b0", false)])
+                      ("v36.0", true), ("v36.1", true), ("v36.0-3-g06deafa241", true),
+                      ("v34.0", false), ("v37.0", false), ("v37-Pre-676-g5474cf09b0", false)])
     func supports(_ raw: String, _ expected: Bool) throws {
         let version = try #require(BackendVersion(parsing: raw))
         #expect(factory.supports(version) == expected)
