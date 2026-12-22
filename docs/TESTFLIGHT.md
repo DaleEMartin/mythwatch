@@ -159,10 +159,9 @@ work.
   Big Buck Bunny (Creative Commons). That's a new feature and needs a spec change, so it's
   its own task. Don't give Apple the address of your real backend. It would mean opening
   your DVR to the internet.
-- **A privacy policy URL.** Apple requires one for external testing. Mythwatch collects
-  nothing and talks only to the backend you point it at, so the policy is a few sentences.
-  Claude can draft `PRIVACY.md` in the repository, and its GitHub link can serve as the URL.
-  A GitHub Pages page would look tidier but isn't needed.
+- **A privacy policy URL.** Apple requires one for external testing. Done: `PRIVACY.md` in the
+  repository. Use https://github.com/DaleEMartin/mythwatch/blob/main/PRIVACY.md as the URL.
+  Questions go to the GitHub issue tracker, so no email address is published.
 
 **Then, in App Store Connect › Mythwatch › TestFlight:**
 1. Open **Test Information** (in the sidebar under "Additional Information") and fill in:

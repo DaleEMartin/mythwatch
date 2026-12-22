@@ -133,6 +133,10 @@ Pull requests are welcome too. Please keep them small and open an issue first fo
 bigger than a fix. Run `swift test` in `MythwatchKit` and `Tools/check-deps.sh` before sending,
 and add tests for what you change; `docs/SPEC.md` describes how the code fits together.
 
+## Privacy
+
+Mythwatch collects nothing and talks only to your own MythTV server. See `PRIVACY.md`.
+
 ## Licence
 
 Mythwatch is MIT-licensed (see `LICENSE`). It contains no code from MythTV.
