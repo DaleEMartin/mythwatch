@@ -15,5 +15,8 @@
 	<array>
 		<string>_mythbackend._tcp</string>
 	</array>
+	<!-- Mythwatch uses no encryption beyond Apple's own HTTPS, so App Store Connect need not ask. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>
