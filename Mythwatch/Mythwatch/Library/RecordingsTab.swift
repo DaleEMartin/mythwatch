@@ -21,6 +21,9 @@ struct RecordingsTab: View {
         case .loaded(let session):
             // A new session (another backend, or a reconnect) gets a fresh library and stack.
             LibraryStack(app: app).id(session.id)
+                .overlay(alignment: .topTrailing) {
+                    if app.isDemo { DemoBadge().padding(.top, 8).padding(.trailing, 24) }
+                }
         }
     }
 }
@@ -30,14 +33,17 @@ struct RecordingsTab: View {
 struct LibraryStack: View {
     let app: AppModel
     @State private var library: LibraryViewModel?
+    // Made with the model, not in `body`: `body` can run once more after the session is gone
+    // (leaving the demo, clearing the address), and `makeArtwork()` needs a session.
+    @State private var artwork: ArtworkURLs?
     @State private var path: [LibraryRoute] = []
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         NavigationStack(path: $path) {
             Group {
-                if let library {
-                    LibraryView(model: library, artwork: app.makeArtwork())
+                if let library, let artwork {
+                    LibraryView(model: library, artwork: artwork)
                 } else {
                     Color.clear
                 }
@@ -52,7 +58,10 @@ struct LibraryStack: View {
             }
         }
         .onAppear {
-            if library == nil { library = app.makeLibraryModel() }
+            if library == nil {
+                library = app.makeLibraryModel()
+                artwork = app.makeArtwork()
+            }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active, let library { Task { await library.refresh() } }

@@ -403,6 +403,16 @@ App Store build.
   recording.
 - **TestFlight wanted eventually** (owner, 2026-11-21): planned as Milestone 7 in `TASKS.md`,
   not scheduled. M7-1 holds the owner's decisions (LGPL, internal or external testers, the name).
+- **First TestFlight upload** (2026-12-21): 0.3 (1), Apple TV, uploaded with the owner's go-ahead;
+  tagged v0.1, v0.2, v0.3. Owner's decisions: external testers (so a demo mode), Mythwatch's own code
+  stays MIT, versions match tags, build number goes up with every upload (`docs/TESTFLIGHT.md`).
+  `PRIVACY.md` published for the privacy policy URL (contact: GitHub issues).
+- **Built-in demo done** (2026-12-22; owner's choices: onboarding button, Big Buck Bunny clip,
+  reset each launch): `BuiltInBackend` on `BackendConnector` (SPEC §4 "Built-in backend"), new
+  target `MythwatchDemo`, Try the Demo / Leave the Demo / Demo badge (SPEC §6.4 "Demo rules", §7
+  "Demo"), a tvOS UI test that drives the real app through the demo. The UI test found a crash:
+  pages called `makeArtwork()` in `body`, which runs once more after the session goes; all six pages
+  now make it on appear. Build number 2, not yet uploaded.
 - **Nominated recording for M6-7** (owner, 2026-11-21: "pick any Pawn Stars episode", may be
   deleted at the end): recording id **3774**, *Pawn Stars*, "Man. Make. Fire." (DEFY, recorded
   2026-11-16 06:00 UTC, group Default). Found by GET: two breaks (13:54-15:54, 30:06-30:30), not

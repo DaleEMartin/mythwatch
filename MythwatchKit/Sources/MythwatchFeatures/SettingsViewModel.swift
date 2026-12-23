@@ -168,6 +168,17 @@ import Observation
         if reconnecting == 0 { reconnectProblem = session().message }
     }
 
+    /// Whether the saved backend is the built-in demo (SPEC 6.4 "Demo rules").
+    public var isDemo: Bool { saved.backend.map(connector.isBuiltIn) ?? false }
+
+    /// Leaves the demo: saves no backend, with every other setting as edited, and connects again,
+    /// which takes the app back to Onboarding. Does nothing unless `isDemo`.
+    public func leaveDemo() async {
+        guard isDemo else { return }
+        addressText = ""
+        await save()
+    }
+
     /// Fills the address with the chosen backend. Nothing is tested or saved.
     public func select(_ backend: DiscoveredBackend) {
         addressText = AddressInput.text(for: backend.connection)

@@ -19,6 +19,8 @@
 		A1B2C3D4000000000000010A /* MobileVLCKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000106 /* MobileVLCKit.xcframework */; };
 		A1B2C3D4000000000000010B /* MobileVLCKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000106 /* MobileVLCKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		A1B2C3D4000000000000010C /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D400000000000000BB /* THIRD_PARTY_NOTICES.md */; };
+		A1B2C3D4000000000000D0D1 /* MythwatchDemo in Frameworks */ = {isa = PBXBuildFile; productRef = A1B2C3D4000000000000D0D3 /* MythwatchDemo */; };
+		A1B2C3D4000000000000D0D2 /* MythwatchDemo in Frameworks */ = {isa = PBXBuildFile; productRef = A1B2C3D4000000000000D0D4 /* MythwatchDemo */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -103,6 +105,7 @@
 			files = (
 				A1B2C3D400000000000000B1 /* MythwatchFeatures in Frameworks */,
 				A1B2C3D400000000000000B2 /* MythBackendV35 in Frameworks */,
+				A1B2C3D4000000000000D0D1 /* MythwatchDemo in Frameworks */,
 				A1B2C3D400000000000000B9 /* MythwatchTestSupport in Frameworks */,
 				A1B2C3D400000000000000B4 /* TVVLCKit.xcframework in Frameworks */,
 			);
@@ -117,6 +120,7 @@
 			files = (
 				A1B2C3D40000000000000107 /* MythwatchFeatures in Frameworks */,
 				A1B2C3D40000000000000108 /* MythBackendV35 in Frameworks */,
+				A1B2C3D4000000000000D0D2 /* MythwatchDemo in Frameworks */,
 				A1B2C3D40000000000000109 /* MythwatchTestSupport in Frameworks */,
 				A1B2C3D4000000000000010A /* MobileVLCKit.xcframework in Frameworks */,
 			);
@@ -185,6 +189,7 @@
 			packageProductDependencies = (
 				A1B2C3D400000000000000E2 /* MythwatchFeatures */,
 				A1B2C3D400000000000000E3 /* MythBackendV35 */,
+				A1B2C3D4000000000000D0D3 /* MythwatchDemo */,
 				A1B2C3D400000000000000E4 /* MythwatchTestSupport */,
 			);
 			productName = Mythwatch;
@@ -231,6 +236,7 @@
 			packageProductDependencies = (
 				A1B2C3D40000000000000120 /* MythwatchFeatures */,
 				A1B2C3D40000000000000121 /* MythBackendV35 */,
+				A1B2C3D4000000000000D0D4 /* MythwatchDemo */,
 				A1B2C3D40000000000000122 /* MythwatchTestSupport */,
 			);
 			productName = MythwatchPhone;
@@ -497,7 +503,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = D637HR5735;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -527,7 +533,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = D637HR5735;
 				ENABLE_PREVIEWS = YES;
 				EXCLUDED_SOURCE_FILE_NAMES = MythwatchTestSupport.o;
@@ -557,7 +563,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = D637HR5735;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 0.3;
@@ -576,7 +582,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = D637HR5735;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 0.3;
@@ -596,7 +602,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = D637HR5735;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -635,7 +641,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = D637HR5735;
 				ENABLE_PREVIEWS = YES;
 				EXCLUDED_SOURCE_FILE_NAMES = MythwatchTestSupport.o;
@@ -674,7 +680,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = D637HR5735;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
@@ -696,7 +702,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = D637HR5735;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
@@ -790,6 +796,14 @@
 		A1B2C3D40000000000000122 /* MythwatchTestSupport */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = MythwatchTestSupport;
+		};
+		A1B2C3D4000000000000D0D3 /* MythwatchDemo */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MythwatchDemo;
+		};
+		A1B2C3D4000000000000D0D4 /* MythwatchDemo */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MythwatchDemo;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

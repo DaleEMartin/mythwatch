@@ -445,6 +445,79 @@ final class MythwatchUITests: XCTestCase {
         XCTAssertTrue(app.scrollViews["library.screen"].waitForExistence(timeout: 5))
     }
 
+    // MARK: The built-in demo (SPEC 7 "Demo")
+
+    /// The demo App Store reviewers use: the real composition (no fakes), which needs no network.
+    /// Try the Demo opens a library marked Demo; the film resumes inside its first break (0:20 to
+    /// 0:32), so the skip happens at once while VLC plays the bundled clip; Settings › Leave the
+    /// Demo goes back to Onboarding.
+    @MainActor
+    func testTheDemoPlaysTheClipAndCanBeLeft() throws {
+        continueAfterFailure = false
+        app.launchArguments = []
+        app.launch()
+        let onboarding = app.otherElements["onboarding.screen"]
+        let library = app.scrollViews["library.screen"]
+        XCTAssertTrue(onboarding.waitForExistence(timeout: 10) || library.waitForExistence(timeout: 5))
+        if !onboarding.exists {
+            // An earlier run left something saved: only the demo may be left from here.
+            try XCTSkipUnless(app.staticTexts["demo.badge"].waitForExistence(timeout: 5),
+                              "a real backend is saved in this simulator")
+            leaveTheDemo()
+        }
+        XCTAssertTrue(onboarding.waitForExistence(timeout: 10))
+        attachScreenshot("demo-1-onboarding")
+
+        press(.down, until: app.buttons["onboarding.demo"])
+        remote.press(.select)
+        XCTAssertTrue(library.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["demo.badge"].exists)
+        sleep(1)  // the stills load from the bundle
+        attachScreenshot("demo-2-library")
+
+        press(.down, untilFocusedPrefix: "card.continueWatching.")
+        for _ in 0..<3 { remote.press(.left) }
+        press(.right, untilFocusedPrefix: "card.continueWatching.209", limit: 4)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["detail.title"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["detail.title"].label, "The Long Voyage")
+        press(.down, untilFocusedPrefix: "detail.start.")
+        press(.left, until: app.buttons["detail.start.resume"], limit: 4)
+        remote.press(.select)
+
+        XCTAssertTrue(app.otherElements["player.screen"].waitForExistence(timeout: 5))
+        let skipped = app.staticTexts["player.banner.skippedText"]
+        XCTAssertTrue(skipped.waitForExistence(timeout: 15), "the first break was skipped")
+        // How much was skipped depends on where real playback was when the skip came.
+        XCTAssertTrue(skipped.label.hasPrefix("Skipped commercials"))
+        sleep(2)  // let a few frames of the clip play
+        attachScreenshot("demo-3-player")
+
+        remote.press(.menu)
+        XCTAssertTrue(app.staticTexts["detail.title"].waitForExistence(timeout: 5))
+        remote.press(.menu)
+        XCTAssertTrue(library.waitForExistence(timeout: 5))
+        leaveTheDemo()
+        XCTAssertTrue(onboarding.waitForExistence(timeout: 10))
+    }
+
+    /// From the library: the Settings tab, then Leave the Demo.
+    private func leaveTheDemo() {
+        // A Form row takes focus as a cell without our identifier: find it by its label.
+        let row = app.cells.matching(NSPredicate(format: "label == %@", "Leave the Demo")).firstMatch
+        // The tab bar has focus at launch, or is above the library: go up to it, then across.
+        for _ in 0..<6 where !row.exists {
+            remote.press(.up)
+            remote.press(.right)
+        }
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "Settings shows Leave the Demo")
+        attachScreenshot("demo-4-settings")
+        let focused = app.cells.matching(NSPredicate(format: "label == %@ AND hasFocus == true", "Leave the Demo")).firstMatch
+        for _ in 0..<6 where !focused.exists { remote.press(.down) }
+        XCTAssertTrue(focused.exists, "could not focus Leave the Demo")
+        remote.press(.select)
+    }
+
     // MARK: Focus helpers
 
     /// A confirmation dialog's button by its label. tvOS shows the dialog as a sheet and lists

@@ -9,20 +9,27 @@ struct EpisodePage: View {
     let recording: Recording
     let close: () -> Void
     @State private var model: EpisodeDetailModel?
+    // Made with the model, not in `body`: `body` can run once more after the session is gone.
+    @State private var artwork: ArtworkURLs?
     @State private var playing: PlayRequest?
 
     var body: some View {
         Group {
-            if let model {
+            if let model, let artwork {
                 EpisodeDetailView(
-                    model: model, artwork: app.makeArtwork(),
+                    model: model, artwork: artwork,
                     askBeforeDelete: { app.savedSettings.askBeforeDelete }, close: close,
                     play: { playing = PlayRequest(start: $0) })
             } else {
                 Color.clear  // something must be on screen for onAppear to run
             }
         }
-        .onAppear { if model == nil { model = app.makeEpisodeDetailModel(recording) } }
+        .onAppear {
+            if model == nil {
+                model = app.makeEpisodeDetailModel(recording)
+                artwork = app.makeArtwork()
+            }
+        }
         .fullScreenCover(item: $playing) { request in
             PlayerScreen(app: app, recording: recording, start: request.start, close: finished)
         }

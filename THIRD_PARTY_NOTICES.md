@@ -1,7 +1,15 @@
 # Third-party notices
 
-Mythwatch is MIT-licensed (see `LICENSE`). The tvOS app embeds the following third-party
-software, which keeps its own licence.
+Mythwatch is MIT-licensed (see `LICENSE`). The apps embed the following third-party
+software and media, each under its own licence.
+
+## Big Buck Bunny (the demo's sample video)
+
+- **What:** a 90-second excerpt of *Big Buck Bunny*, with four still frames from it, played by
+  the built-in demo.
+- **Credit:** © copyright 2008, Blender Foundation / www.bigbuckbunny.org
+- **Licence:** Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/).
+- **Changes:** cut to 90 seconds from 0:56, scaled to 960×540, re-encoded (H.264, stereo AAC).
 
 ## VLCKit / libVLC
 

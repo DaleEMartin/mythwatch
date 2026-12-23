@@ -30,6 +30,14 @@ enum Labels {
     static let testConnection = "Test Connection"
     static let connect = "Connect"
     static let connectingShort = "Connecting"
+
+    // The built-in demo (SPEC 7 "Demo")
+    static let tryDemo = "Try the Demo"
+    static let tryDemoDetail = "No MythTV backend? Look around with made-up recordings and a short sample video."
+    static let demo = "Demo"
+    static let demoExplanation =
+        "You're trying Mythwatch with made-up recordings. Changes you make last until Mythwatch closes. To use your own MythTV backend, leave the demo."
+    static let leaveDemo = "Leave the Demo"
     static let testing = "Checking"
 
     // Show and episode pages

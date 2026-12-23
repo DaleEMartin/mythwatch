@@ -10,6 +10,7 @@ let package = Package(
         .library(name: "MythBackendV35", targets: ["MythBackendV35"]),
         .library(name: "MythwatchPlayback", targets: ["MythwatchPlayback"]),
         .library(name: "MythwatchFeatures", targets: ["MythwatchFeatures"]),
+        .library(name: "MythwatchDemo", targets: ["MythwatchDemo"]),
         .library(name: "MythwatchTestSupport", targets: ["MythwatchTestSupport"]),
     ],
     targets: [
@@ -20,6 +21,7 @@ let package = Package(
         .target(
             name: "MythwatchFeatures",
             dependencies: ["MythwatchDomain", "MythwatchBackend", "MythwatchPlayback"]),
+        .target(name: "MythwatchDemo", dependencies: ["MythwatchDomain", "MythwatchBackend"]),
         .target(
             name: "MythwatchTestSupport",
             dependencies: [
@@ -37,6 +39,9 @@ let package = Package(
         .testTarget(
             name: "MythwatchPlaybackTests",
             dependencies: ["MythwatchPlayback", "MythwatchTestSupport"]),
+        .testTarget(
+            name: "MythwatchDemoTests",
+            dependencies: ["MythwatchDemo", "MythwatchTestSupport"]),
         .testTarget(
             name: "MythwatchFeaturesTests",
             dependencies: ["MythwatchFeatures", "MythwatchTestSupport"]),

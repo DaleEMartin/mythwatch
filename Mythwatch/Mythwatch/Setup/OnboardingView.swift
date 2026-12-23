@@ -48,6 +48,16 @@ struct OnboardingView: View {
             .focusSection()
 
             status.frame(minHeight: 140)
+
+            if model.canTryDemo || model.isConnecting {
+                VStack(spacing: 16) {
+                    Text(Labels.tryDemoDetail).font(.callout).foregroundStyle(.secondary)
+                    Button(Labels.tryDemo) { Task { await model.tryDemo() } }
+                        .disabled(!model.canTryDemo)
+                        .accessibilityIdentifier("onboarding.demo")
+                }
+                .focusSection()
+            }
         }
         .padding(80)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

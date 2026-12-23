@@ -49,7 +49,8 @@ final class SetupRig {
     /// What the store held at each reconnect (to prove the save came first).
     private(set) var savedBackendAtReconnect: [BackendConnection?] = []
 
-    init(saved: AppSettings = AppSettings()) {
+    /// With `demo`, the connector has `TestDemo` as its built-in backend.
+    init(saved: AppSettings = AppSettings(), demo: TestDemo? = nil) {
         store = InMemorySettingsStore(saved)
         transport = ParkingTransport([
             "backend.invalid": backendAnswering(version: "v35.0", hostName: "backend-host"),
@@ -58,7 +59,7 @@ final class SetupRig {
         ])
         var registry = AdapterRegistry()
         registry.register(factory)
-        connector = BackendConnector(registry: registry, transport: transport)
+        connector = BackendConnector(registry: registry, transport: transport, builtIn: demo)
     }
 
     func settingsModel() -> SettingsViewModel {
@@ -134,3 +135,13 @@ extension BackendAddress {
 }
 
 let hostInfo = BackendInfo(version: BackendVersion(major: 35, minor: 0, raw: "v35.0"), hostName: "backend-host")
+
+/// A built-in backend over a fake adapter, standing in for the app's demo.
+struct TestDemo: BuiltInBackend {
+    static let connection = BackendConnection(baseURL: URL(string: "http://demo.mythwatch.invalid:6544")!)
+    var connection: BackendConnection { Self.connection }
+    let name = "Demo"
+    let fake = FakeBackendAdapter()
+    var info: BackendInfo { BackendInfo(version: fake.version, hostName: "Demo") }
+    var adapter: any BackendAdapter { fake }
+}

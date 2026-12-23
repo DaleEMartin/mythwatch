@@ -8,17 +8,24 @@ struct ShowPage: View {
     let show: Show
     let close: () -> Void
     @State private var model: ShowViewModel?
+    // Made with the model, not in `body`: `body` can run once more after the session is gone.
+    @State private var artwork: ArtworkURLs?
 
     var body: some View {
         Group {
-            if let model {
-                ShowView(model: model, artwork: app.makeArtwork(),
+            if let model, let artwork {
+                ShowView(model: model, artwork: artwork,
                          askBeforeDelete: { app.savedSettings.askBeforeDelete }, close: close)
             } else {
                 Color.clear  // something must be on screen for onAppear to run
             }
         }
-        .onAppear { if model == nil { model = app.makeShowModel(show) } }
+        .onAppear {
+            if model == nil {
+                model = app.makeShowModel(show)
+                artwork = app.makeArtwork()
+            }
+        }
     }
 }
 

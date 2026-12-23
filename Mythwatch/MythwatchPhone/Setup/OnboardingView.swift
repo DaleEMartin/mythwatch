@@ -45,6 +45,15 @@ struct OnboardingView: View {
                         .accessibilityIdentifier("onboarding.connect")
                     status
                 }
+                if model.canTryDemo || model.isConnecting {
+                    Section {
+                        Button(Labels.tryDemo) { Task { await model.tryDemo() } }
+                            .disabled(!model.canTryDemo)
+                            .accessibilityIdentifier("onboarding.demo")
+                    } footer: {
+                        Text(Labels.tryDemoDetail)
+                    }
+                }
             }
             .navigationTitle(Labels.welcome)
         }

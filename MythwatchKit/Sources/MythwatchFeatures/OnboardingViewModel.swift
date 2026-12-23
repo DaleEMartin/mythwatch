@@ -91,14 +91,31 @@ import Observation
     /// retry or edit it. Does nothing unless `canConnect`.
     public func connect() async {
         guard canConnect, let connection = input.connection else { return }
+        // The address was changed while connecting: the outcome is about another backend.
+        await save(connection, stillWanted: { [weak self] in self?.input.connection == connection })
+    }
+
+    /// Whether Try the Demo can be offered: the app has a built-in demo and a connect is not
+    /// already running (SPEC 6.4 "Demo rules").
+    public var canTryDemo: Bool { connector.builtInConnection != nil && !isConnecting }
+
+    /// Saves the demo as the backend (every other setting is kept) and connects the app to it,
+    /// like `connect()` but whatever is typed. Does nothing unless `canTryDemo`.
+    public func tryDemo() async {
+        guard canTryDemo, let connection = connector.builtInConnection else { return }
+        await save(connection, stillWanted: { true })
+    }
+
+    /// Saves `connection`, connects, and reports the outcome in `connectState` unless
+    /// `stillWanted` says by then that the user has moved on.
+    private func save(_ connection: BackendConnection, stillWanted: @MainActor () -> Bool) async {
         var settings = store.load()
         settings.backend = connection
         store.save(settings)
         connectedAdapterName = nil
         connectState = .loading
         await reconnect()
-        // The address was changed while connecting: the outcome is about another backend.
-        guard input.connection == connection else {
+        guard stillWanted() else {
             connectState = .idle
             return
         }

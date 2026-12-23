@@ -295,3 +295,57 @@ private func infoFixture() throws -> Data {
         }
     }
 }
+
+// MARK: - Built-in backend (the demo, SPEC §4 "Built-in backend")
+
+/// A built-in backend over a fake adapter, for the connector tests.
+private struct StubBuiltIn: BuiltInBackend {
+    let connection = BackendConnection(baseURL: URL(string: "http://demo.mythwatch.invalid")!)
+    let name = "Demo"
+    let fake = FakeBackendAdapter()
+    var info: BackendInfo { BackendInfo(version: fake.version, hostName: "Demo") }
+    var adapter: any BackendAdapter { fake }
+}
+
+@Suite struct BuiltInBackendConnectorTests {
+    @Test func connectingToTheBuiltInConnectionUsesItsAdapterAndSendsNothing() async throws {
+        let t = FixtureTransport()
+        let demo = StubBuiltIn()
+        let connected = try await BackendConnector(registry: AdapterRegistry(), transport: t, builtIn: demo)
+            .connect(demo.connection)
+        #expect((connected.adapter as? FakeBackendAdapter) === demo.fake)
+        #expect(connected.adapterName == "Demo")
+        #expect(connected.info == demo.info)
+        #expect(t.requests.isEmpty)
+    }
+
+    @Test func otherConnectionsStillProbe() async throws {
+        let t = FixtureTransport()
+        t.stub(.get, path: "/Myth/GetBackendInfo", body: try infoFixture())
+        var registry = AdapterRegistry()
+        registry.register(StubFactory(name: "MythTV v35", majors: [35]))
+        let connected = try await BackendConnector(registry: registry, transport: t, builtIn: StubBuiltIn())
+            .connect(connection)
+        #expect(connected.adapterName == "MythTV v35")
+        #expect(t.requests.first?.url.path == "/Myth/GetBackendInfo")
+    }
+
+    @Test func connectingTwiceGivesTheSameAdapterSoChangesLastTheSession() async throws {
+        let demo = StubBuiltIn()
+        let connector = BackendConnector(registry: AdapterRegistry(), transport: FixtureTransport(), builtIn: demo)
+        let first = try await connector.connect(demo.connection)
+        let second = try await connector.connect(demo.connection)
+        #expect((first.adapter as? FakeBackendAdapter) === (second.adapter as? FakeBackendAdapter))
+    }
+
+    @Test func reportsWhetherAConnectionIsBuiltIn() {
+        let demo = StubBuiltIn()
+        let with = BackendConnector(registry: AdapterRegistry(), transport: FixtureTransport(), builtIn: demo)
+        let without = BackendConnector(registry: AdapterRegistry(), transport: FixtureTransport())
+        #expect(with.builtInConnection == demo.connection)
+        #expect(with.isBuiltIn(demo.connection))
+        #expect(!with.isBuiltIn(connection))
+        #expect(without.builtInConnection == nil)
+        #expect(!without.isBuiltIn(demo.connection))
+    }
+}

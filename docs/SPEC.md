@@ -46,10 +46,11 @@ mythwatch/
       MythBackendV35/
       MythwatchPlayback/
       MythwatchFeatures/
+      MythwatchDemo/               the built-in demo (§4 "Built-in backend"); in Release builds
       MythwatchTestSupport/
     Tests/
       MythwatchDomainTests/  MythwatchBackendTests/  MythBackendV35Tests/
-      MythwatchPlaybackTests/  MythwatchFeaturesTests/
+      MythwatchPlaybackTests/  MythwatchFeaturesTests/  MythwatchDemoTests/
       MythBackendV35Tests/Fixtures/     captured, sanitised JSON
   Mythwatch/                       the apps (tvOS, and iPhone / iPad from M6; §11)
     Mythwatch.xcodeproj            schemes Mythwatch (tvOS) and MythwatchPhone (iOS)
@@ -81,8 +82,9 @@ may import none of our modules). Run it with `swift test`; keep its table identi
 | `MythBackendV35` | `MythwatchBackend`, `MythwatchDomain` |
 | `MythwatchPlayback` | `MythwatchDomain` |
 | `MythwatchFeatures` | `MythwatchDomain`, `MythwatchBackend`, `MythwatchPlayback` |
-| `MythwatchTestSupport` | all of the above except `MythBackendV35` |
-| App targets (tvOS and iOS, and `Common/`) | `MythwatchFeatures` and the layers under it (`MythwatchDomain`, `MythwatchBackend`, `MythwatchPlayback`) for their types; `MythBackendV35` in `App/Composition.swift` only (registration); `MythwatchTestSupport` in `App/Composition.swift` only, inside `#if DEBUG`, and linked into Debug builds only (§7 "UI tests"); VLCKit in `VLCPlayerEngine.swift` only |
+| `MythwatchDemo` | `MythwatchDomain`, `MythwatchBackend` |
+| `MythwatchTestSupport` | all of the above except `MythBackendV35` and `MythwatchDemo` |
+| App targets (tvOS and iOS, and `Common/`) | `MythwatchFeatures` and the layers under it (`MythwatchDomain`, `MythwatchBackend`, `MythwatchPlayback`) for their types; `MythBackendV35` and `MythwatchDemo` in `App/Composition.swift` only (registration); `MythwatchTestSupport` in `App/Composition.swift` only, inside `#if DEBUG`, and linked into Debug builds only (§7 "UI tests"); VLCKit in `VLCPlayerEngine.swift` only |
 
 Each test target depends on the target it tests and may also depend on `MythwatchTestSupport`
 (and through it on the targets that one may use). `MythwatchTestSupport` has no test target of
@@ -261,8 +263,16 @@ public struct ConnectedBackend: Sendable {
 }  // public init(info:adapter:adapterName:)
 
 public struct BackendConnector: Sendable {                      // probe + resolve + make
-    public init(registry: AdapterRegistry, transport: any HTTPTransport)
+    public init(registry: AdapterRegistry, transport: any HTTPTransport,
+                builtIn: (any BuiltInBackend)? = nil)               // builtIn added for the demo
     public func connect(_ connection: BackendConnection) async throws -> ConnectedBackend
+    public var builtInConnection: BackendConnection? { get }
+    public func isBuiltIn(_ connection: BackendConnection) -> Bool
+}
+
+public protocol BuiltInBackend: Sendable {                      // the demo, below
+    var connection: BackendConnection { get }; var name: String { get }
+    var info: BackendInfo { get }; var adapter: any BackendAdapter { get }
 }
 ```
 
@@ -280,6 +290,29 @@ non-2xx, unexpected body) gives `hostName == nil`, never an error. A non-2xx rep
 `Build.Version`, or a version string `BackendVersion` cannot parse throws `.malformedResponse`;
 transport errors pass through unchanged. `BackendConnector.connect` lets each step's error
 surface unchanged.
+
+### Built-in backend (the demo)
+
+Added for TestFlight review (owner, 2026-12-22): a reviewer has no MythTV backend, so the app
+carries one. `BackendConnector` takes at most one `BuiltInBackend`. `connect` with its
+`connection` sends nothing and returns its `info`, `adapter` and `name` (as `adapterName`); every
+other connection is probed as before. It always returns the same adapter, so changes last until the
+app quits; the app makes a new one at each launch, so the demo starts over.
+
+`MythwatchDemo` (Release builds too) holds the one built-in backend, `BuiltInDemo`:
+- `BuiltInDemo.connection` is `http://demo.mythwatch.invalid:6544`. `.invalid` never resolves, so
+  nothing can reach a real host through it. It is what settings hold while the demo is in use.
+- `init(media: DemoMedia, now: Date)`. `DemoMedia` is the bundled clip, its still frames and the
+  clip's length; the app passes bundle URLs, tests pass URLs that are never opened. Recordings are
+  dated in the weeks before `now`.
+- Invented recordings (two series, one over two seasons; a film; a show without seasons; watched,
+  part-watched, commercial breaks), each as long as the clip, with every position and break inside
+  it. The film resumes inside a break, so resuming it shows a skip at once. Synopses credit the clip.
+- `streamURL` is the clip and `previewImageURL` one of the stills (file URLs); there is no artwork.
+  Writes (watched, positions, bookmarks, delete) change an in-memory store; delete removes the
+  recording. Unknown ids throw `.notFound`.
+- It passes the conformance suite (§9.1) except `mediaURLsAreUnderBaseURL`, which cannot hold for
+  file URLs.
 
 ### HTTP transport
 
@@ -973,6 +1006,7 @@ applied after trimming surrounding whitespace and newlines:
     public func makeOnboardingModel() -> OnboardingViewModel       // added by M2-6
     public func makeArtwork() -> ArtworkURLs                       // added by M2-7; needs a loaded session
     public var savedSettings: AppSettings { get }                  // added by M2-7; reads the store each time, not observed
+    public var isDemo: Bool { get }                                // added for the demo: the loaded session is the built-in backend
     public func returnedToForeground() async                       // added by M5-3; see "Return to the foreground"
 }
 public struct BackendSession: Sendable, Identifiable { let id: UUID; let info: BackendInfo; let adapter: any BackendAdapter; let adapterName: String }   // public init(info:adapter:adapterName:); id is new for every session made
@@ -1365,6 +1399,17 @@ nothing, so a loaded session and the screens and navigation built on it stay as 
   takes the user to the tabs, where the failure shows with Try Again and Settings.
 - Editing the address so it means another backend returns a failed `connectState` to `.idle`.
 
+**Demo rules** (owner, 2026-12-22)
+
+- Onboarding: `canTryDemo` is true when the connector has a built-in backend and no connect is
+  running. `tryDemo()` does nothing otherwise; it saves the built-in `connection` as the backend
+  (every other setting kept) and connects exactly like `connect()`, whatever is typed, reporting
+  through `connectState`.
+- Settings: `isDemo` is true when the saved backend is the built-in one. `leaveDemo()` does nothing
+  otherwise; it empties the address and calls `save()`, so no backend is saved (other settings as
+  edited) and the app reconnects, which leaves `session` `.idle` and takes Root back to Onboarding.
+- `AppModel.isDemo` is true while the loaded session came from the built-in connection.
+
 **Artwork** (`ArtworkURLs`, from `AppModel.makeArtwork()`). Each call gives the URLs to try in
 order; the view shows the first that loads and a titled placeholder when none does.
 
@@ -1385,12 +1430,20 @@ stock control cannot do the job.
 | Screen | Notes |
 | --- | --- |
 | Root | No backend saved (`AppModel.savedSettings.backend == nil` while `session` is `.idle`): Onboarding. Otherwise `TabView` with Recordings and Settings. Once shown, Onboarding and its model stay until `connectState` is `.loaded` (a failed connect has already saved the address, §6.4). Tabs come from `capabilities` (Live TV and Videos appear when an adapter offers them). Root calls `connect()` once at launch. |
-| Onboarding | Discovered backends list, manual address field, Connect. Shows the detected version, or the unsupported-version message. |
+| Onboarding | Discovered backends list, manual address field, Connect. Shows the detected version, or the unsupported-version message. Below them, when `canTryDemo`, a line explaining the demo and Try the Demo. |
 | Recordings | Vertical scroll: Continue Watching shelf (landscape cards with a part-watched mark; a progress bar needs each recording's position, which the list does not carry), Recently Recorded shelf, then a poster grid of shows. Loading, empty and error states with Retry; a failed refresh is a banner over the content, with Try Again (`refresh()`) when the message's `canRetry` (M5-3). Refreshes when the app becomes active. A new `BackendSession.id` gives a new library model and an empty navigation stack. |
 | Show | Fanart header, season picker (several seasons; one named season is a heading; a film's unnamed season draws nothing), episode list (title, S/E, air date, duration, watched or part-watched mark). Context menu: Mark Watched/Unwatched, Delete (see "Delete dialog"). Closes when `isEmpty`. |
 | Episode detail | Synopsis, channel, recorded date, buttons per `EpisodeDetailModel` start points, Delete (see "Delete dialog"). After playback that reached the end (`offersDelete`), the same dialog titled "You've finished "X". Delete it?" with Keep as its cancel button. Closes when `isDeleted`. Reached from the shelves and from the show page. |
 | Player | Full-screen video with our transport overlay, presented over the episode page by its start buttons. Binds to `TransportModel` (§6.4). See below. |
-| Settings | Backend (address, detected version, adapter, Test Connection), discovered backends, Playback (skip steps, deinterlace, ask before deleting), Commercials (mode), About (version, licences from the bundled `THIRD_PARTY_NOTICES.md`). Saves on leaving the tab when `canSave` (owner, 2026-11-15); the address hint shows while the text is invalid. Discovery runs while the screen is shown (also on Onboarding). |
+| Settings | Backend (address, detected version, adapter, Test Connection), discovered backends; in the demo (`isDemo`) the Backend section is instead the demo explanation and Leave the Demo, Playback (skip steps, deinterlace, ask before deleting), Commercials (mode), About (version, licences from the bundled `THIRD_PARTY_NOTICES.md`). Saves on leaving the tab when `canSave` (owner, 2026-11-15); the address hint shows while the text is invalid. Discovery runs while the screen is shown (also on Onboarding). |
+
+**Demo** (owner, 2026-12-22). The composition root builds `BuiltInDemo` at launch over
+`demo-clip.mp4` (90 s of Big Buck Bunny, CC BY 3.0, credited in `THIRD_PARTY_NOTICES.md`) and
+`demo-still-1…4.jpg` in `Common/DemoMedia/`, and gives it to the connector; without the files there
+is no demo. While `AppModel.isDemo`, the Recordings tab shows a Demo badge. Pages make
+`makeArtwork()` with their model on appear, not in `body`: `body` can run once more after the
+session has gone (leaving the demo, clearing the address), and the factories stop the app without
+a session.
 
 Screen wording that is not a `UserMessage`, an `addressHint` or a `StartOption.title` lives in one
 app file, `Common/Labels.swift` (shared by both apps, §11). A page that makes its model on appear must put a view on screen

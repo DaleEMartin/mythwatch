@@ -118,17 +118,43 @@ public struct ConnectedBackend: Sendable {
     }
 }
 
+/// A backend that lives inside the app: the demo (SPEC §4 "Built-in backend"). Connecting to its
+/// `connection` sends nothing and always gives the same `adapter`, so changes made through it last
+/// while the app runs and are gone at the next launch.
+public protocol BuiltInBackend: Sendable {
+    /// The address saved in settings while it is in use. Its host never resolves.
+    var connection: BackendConnection { get }
+    /// Shown where screens name the adapter in use ("Demo").
+    var name: String { get }
+    var info: BackendInfo { get }
+    var adapter: any BackendAdapter { get }
+}
+
 public struct BackendConnector: Sendable {
     private let registry: AdapterRegistry
     private let transport: any HTTPTransport
+    private let builtIn: (any BuiltInBackend)?
 
-    public init(registry: AdapterRegistry, transport: any HTTPTransport) {
+    public init(registry: AdapterRegistry, transport: any HTTPTransport, builtIn: (any BuiltInBackend)? = nil) {
         self.registry = registry
         self.transport = transport
+        self.builtIn = builtIn
     }
 
-    /// Probe once, resolve a factory, make the adapter. Errors from each step surface unchanged.
+    /// The built-in backend's address, or nil when the app has none.
+    public var builtInConnection: BackendConnection? { builtIn?.connection }
+
+    /// Whether `connection` is the built-in backend's.
+    public func isBuiltIn(_ connection: BackendConnection) -> Bool {
+        builtIn.map { $0.connection == connection } ?? false
+    }
+
+    /// The built-in backend's connection gives its adapter at once. Any other: probe once,
+    /// resolve a factory, make the adapter. Errors from each step surface unchanged.
     public func connect(_ connection: BackendConnection) async throws -> ConnectedBackend {
+        if let builtIn, builtIn.connection == connection {
+            return ConnectedBackend(info: builtIn.info, adapter: builtIn.adapter, adapterName: builtIn.name)
+        }
         let info = try await BackendProbe(transport: transport).probe(connection)
         let factory = try registry.factory(for: info.version)
         let adapter = factory.makeAdapter(connection: connection, version: info.version, transport: transport)

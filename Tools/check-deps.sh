@@ -17,12 +17,13 @@ allowed() {
     MythBackendV35)       echo "MythwatchBackend MythwatchDomain" ;;
     MythwatchPlayback)    echo "MythwatchDomain" ;;
     MythwatchFeatures)    echo "MythwatchDomain MythwatchBackend MythwatchPlayback" ;;
+    MythwatchDemo)        echo "MythwatchDomain MythwatchBackend" ;;
     MythwatchTestSupport) echo "MythwatchDomain MythwatchBackend MythwatchPlayback MythwatchFeatures" ;;
     *) return 1 ;;
   esac
 }
 
-modules="MythwatchDomain MythwatchBackend MythBackendV35 MythwatchPlayback MythwatchFeatures MythwatchTestSupport"
+modules="MythwatchDomain MythwatchBackend MythBackendV35 MythwatchPlayback MythwatchFeatures MythwatchDemo MythwatchTestSupport"
 status=0
 
 for target in *; do
@@ -64,8 +65,8 @@ while IFS= read -r file; do
     module=$(echo "$text" | sed -E 's/.*import[[:space:]]+((struct|class|enum|protocol|typealias|func|let|var)[[:space:]]+)?([A-Za-z0-9_]+).*/\3/')
     case "$module" in
       MythwatchFeatures|MythwatchDomain|MythwatchBackend|MythwatchPlayback) ;;
-      MythBackendV35)
-        [ "$rel" = "$composition" ] || { echo "error: $rel: only $composition may import MythBackendV35 (SPEC §2)"; status=1; } ;;
+      MythBackendV35|MythwatchDemo)
+        [ "$rel" = "$composition" ] || { echo "error: $rel: only $composition may import $module (SPEC §2)"; status=1; } ;;
       MythwatchTestSupport)
         if [ "$rel" != "$composition" ] || [ $in_debug -ne 1 ]; then
           echo "error: $rel: MythwatchTestSupport may only be imported inside #if DEBUG in $composition (SPEC §2, §7)"; status=1

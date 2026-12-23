@@ -150,15 +150,14 @@ build of each version goes through Apple's **beta app review**. That's lighter t
 Store review but still a real check: a reviewer installs the app and has to be able to see it
 work.
 
-**Two things must exist before you submit. Both are Claude's work, but you need to OK them:**
+**Two things must exist before you submit. Both are done:**
 
-- **A demo mode.** Apple's reviewer has no MythTV backend, so today they would see an empty
-  app asking for a server address, and reject it as "can't be reviewed" (guideline 2.1). The
-  usual fix is a "Try the demo" button on the first screen. It would show a few invented
-  recordings, made up like the test fixtures, and play a short freely licensed clip such as
-  Big Buck Bunny (Creative Commons). That's a new feature and needs a spec change, so it's
-  its own task. Don't give Apple the address of your real backend. It would mean opening
-  your DVR to the internet.
+- **A demo mode.** Apple's reviewer has no MythTV backend, so without one they would see an
+  empty app asking for a server address, and reject it as "can't be reviewed" (guideline 2.1).
+  Since build 0.3 (2), the first screen has **Try the Demo**: invented recordings that play a
+  90-second clip of Big Buck Bunny (Creative Commons), with resume and commercial skipping.
+  Settings › Leave the Demo goes back to the first screen. Don't give Apple the address of
+  your real backend. It would mean opening your DVR to the internet.
 - **A privacy policy URL.** Apple requires one for external testing. Done: `PRIVACY.md` in the
   repository. Use https://github.com/DaleEMartin/mythwatch/blob/main/PRIVACY.md as the URL.
   Questions go to the GitHub issue tracker, so no email address is published.
@@ -171,7 +170,8 @@ work.
    - **Privacy Policy URL:** the link from above.
    - **Beta App Review Information:** your name, phone and email (only Apple sees these).
      Leave "Sign-in required" off. In **Review Notes**, explain that Mythwatch is a client for
-     MythTV, a home DVR server, and that the reviewer can use "Try the demo" without one.
+     MythTV, a home DVR server, and that the reviewer can use "Try the Demo" on the first
+     screen without one.
      Claude can draft the notes.
 2. Under **External Testing**, click **+** to make a group, for example "Testers".
 3. Add build 0.3 (1) to the group. App Store Connect asks you to **Submit for Review**. Do it.

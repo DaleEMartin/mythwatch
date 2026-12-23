@@ -121,6 +121,13 @@ public struct BackendSession: Sendable, Identifiable {
         await connect()
     }
 
+    /// True while the loaded session is the built-in demo (SPEC 6.4 "Demo rules"), so screens
+    /// can say so.
+    public var isDemo: Bool {
+        guard session.value != nil, let sessionConnection else { return false }
+        return connector.isBuiltIn(sessionConnection)
+    }
+
     /// The settings as stored now, read from the store on each access (not observed). Root
     /// decides Onboarding from `backend` (SPEC 7); pages read `askBeforeDelete`.
     public var savedSettings: AppSettings { settings.load() }

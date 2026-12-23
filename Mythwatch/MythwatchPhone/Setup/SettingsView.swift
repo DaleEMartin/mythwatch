@@ -34,36 +34,44 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
-            Section {
-                TextField(Labels.address, text: $model.addressText)
-                    .keyboardType(.URL)
-                    .textContentType(.URL)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
-                    .accessibilityIdentifier("address.field")
-                if let hint = model.addressHint {
-                    Text(hint).font(.footnote).foregroundStyle(.orange).accessibilityIdentifier("address.hint")
+            if model.isDemo {
+                Section(Labels.backend) {
+                    Text(Labels.demoExplanation)
+                    Button(Labels.leaveDemo) { Task { await model.leaveDemo() } }
+                        .accessibilityIdentifier("settings.leaveDemo")
                 }
-                LabeledContent(Labels.mythTVVersion, value: model.backendInfo?.version.raw ?? Labels.notConnected)
-                LabeledContent(Labels.adapter, value: model.adapterName ?? Labels.notConnected)
-                Button(Labels.testConnection) { Task { await model.testConnection() } }
-                    .disabled(!model.canTestConnection)
-                    .accessibilityIdentifier("address.test")
-                ConnectionTestResult(test: model.connectionTest, adapterName: model.adapterName)
-                if model.isReconnecting {
-                    HStack(spacing: 10) { ProgressView(); Text(Labels.reconnecting) }
+            } else {
+                Section {
+                    TextField(Labels.address, text: $model.addressText)
+                        .keyboardType(.URL)
+                        .textContentType(.URL)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                        .accessibilityIdentifier("address.field")
+                    if let hint = model.addressHint {
+                        Text(hint).font(.footnote).foregroundStyle(.orange).accessibilityIdentifier("address.hint")
+                    }
+                    LabeledContent(Labels.mythTVVersion, value: model.backendInfo?.version.raw ?? Labels.notConnected)
+                    LabeledContent(Labels.adapter, value: model.adapterName ?? Labels.notConnected)
+                    Button(Labels.testConnection) { Task { await model.testConnection() } }
+                        .disabled(!model.canTestConnection)
+                        .accessibilityIdentifier("address.test")
+                    ConnectionTestResult(test: model.connectionTest, adapterName: model.adapterName)
+                    if model.isReconnecting {
+                        HStack(spacing: 10) { ProgressView(); Text(Labels.reconnecting) }
+                    }
+                    if let problem = model.reconnectProblem { MessageBanner(message: problem) }
+                } header: {
+                    Text(Labels.backend)
+                } footer: {
+                    if model.canSave { Text(Labels.savesOnLeaving) }
                 }
-                if let problem = model.reconnectProblem { MessageBanner(message: problem) }
-            } header: {
-                Text(Labels.backend)
-            } footer: {
-                if model.canSave { Text(Labels.savesOnLeaving) }
-            }
 
-            if !model.discovered.isEmpty {
-                Section(Labels.onYourNetwork) {
-                    ForEach(model.discovered) { backend in
-                        Button(backend.name) { model.select(backend) }
+                if !model.discovered.isEmpty {
+                    Section(Labels.onYourNetwork) {
+                        ForEach(model.discovered) { backend in
+                            Button(backend.name) { model.select(backend) }
+                        }
                     }
                 }
             }
