@@ -162,7 +162,8 @@ work.
   repository. Use https://github.com/DaleEMartin/mythwatch/blob/main/PRIVACY.md as the URL.
   Questions go to the GitHub issue tracker, so no email address is published.
 
-**Then, in App Store Connect › Mythwatch › TestFlight:**
+**Then, in App Store Connect › Mythwatch › TestFlight** (`docs/EXTERNAL-BETA.md` has these steps
+as a checklist, with the text to paste):
 1. Open **Test Information** (in the sidebar under "Additional Information") and fill in:
    - **Beta App Description:** what Mythwatch is, two or three sentences. Claude can draft it.
    - **Feedback Email:** where testers' feedback goes. Use an address you're happy for testers
@@ -174,7 +175,8 @@ work.
      screen without one.
      Claude can draft the notes.
 2. Under **External Testing**, click **+** to make a group, for example "Testers".
-3. Add build 0.3 (1) to the group. App Store Connect asks you to **Submit for Review**. Do it.
+3. Add build 0.3 (2) to the group (build 1 has no demo). App Store Connect asks you to
+   **Submit for Review**. Do it.
 4. Review usually takes 24–48 hours. You get an email with the result. If it's rejected, paste
    the message to Claude.
 5. When it's approved, add testers by email or turn on a **public link** and share that. Each
