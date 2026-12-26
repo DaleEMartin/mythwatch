@@ -151,7 +151,7 @@ struct AppModelSetupFactoryTests {
         await waitUntil(onboarding) { $0.discovered == [found] }
         settings.stopDiscovery()
         onboarding.stopDiscovery()
-        #expect(h.discovery.activeStreamCount == 0)
+        #expect(await allStreamsClose(h.discovery))
     }
 
     @Test func modelsMadeByTheFactoryDoNotKeepTheAppModelAlive() {

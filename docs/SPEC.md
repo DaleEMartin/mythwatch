@@ -1351,7 +1351,9 @@ nothing, so a loaded session and the screens and navigation built on it stay as 
   it and clearing the test brings it back.
 - **Discovery.** `startDiscovery()` opens one `BackendDiscovery.discover()` stream (calling it
   again while listening does nothing) and `discovered` holds the latest list. `stopDiscovery()` cancels
-  the stream and empties `discovered`; later lists are ignored. The view calls them from its appear
+  the stream and empties `discovered`; later lists are ignored. (The stream closes when the
+  cancelled listening task next runs on the main actor, so tests wait for it rather than check at
+  once.) The view calls them from its appear
   and disappear hooks. A model that is released stops listening. `select(_:)` fills `addressText`
   with the backend and does nothing else (nothing is tested, saved or connected). The text is
   `host:port` for http and `https://host:port` for https, so it parses back to the same

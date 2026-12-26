@@ -26,6 +26,19 @@ func waitUntil<Model: Observable>(
     }
 }
 
+/// True once every stream `discovery` handed out has closed. Stopping a listener cancels its task,
+/// and the stream closes when that task next runs on the main actor, not inside `stop`. So this
+/// yields the main actor until the count reaches zero. It gives up after 1,000 turns: by then the
+/// stream was left open, which is the bug the callers check for.
+@MainActor
+func allStreamsClose(_ discovery: FakeBackendDiscovery) async -> Bool {
+    for _ in 0..<1_000 {
+        if discovery.activeStreamCount == 0 { return true }
+        await Task.yield()
+    }
+    return discovery.activeStreamCount == 0
+}
+
 /// Everything a setup screen's model needs, with fakes: a settings store, a connector over a
 /// transport that can hold a probe open, a discovery, and stand-ins for the two things the
 /// factory wires from `AppModel` (the live session and "connect again").

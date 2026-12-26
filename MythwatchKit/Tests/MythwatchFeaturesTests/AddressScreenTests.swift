@@ -352,7 +352,7 @@ struct AddressScreenDiscoveryTests {
         await waitUntil(screen) { $0.discovered == [first, second] }
 
         screen.stopDiscovery()
-        #expect(rig.discovery.activeStreamCount == 0)  // the stream was cancelled, not left open
+        #expect(await allStreamsClose(rig.discovery))  // the stream was cancelled, not left open
         #expect(screen.discovered.isEmpty)
         rig.discovery.push([second])
         #expect(screen.discovered.isEmpty)
@@ -362,7 +362,7 @@ struct AddressScreenDiscoveryTests {
         #expect(rig.discovery.discoverCount == 2)
         await waitUntil(screen) { $0.discovered == [second] }
         screen.stopDiscovery()
-        #expect(rig.discovery.activeStreamCount == 0)
+        #expect(await allStreamsClose(rig.discovery))
     }
 
     @Test(arguments: ScreenKind.allCases)
@@ -385,6 +385,6 @@ struct AddressScreenDiscoveryTests {
             #expect(rig.discovery.activeStreamCount == 1)
         }
         #expect(weakScreen == nil)
-        #expect(rig.discovery.activeStreamCount == 0)
+        #expect(await allStreamsClose(rig.discovery))
     }
 }
