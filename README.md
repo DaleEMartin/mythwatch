@@ -43,7 +43,8 @@ isn't on TestFlight yet.
 
 - An Apple TV running **tvOS 26** or later.
 - A **MythTV v35 or v36** backend reachable from the Apple TV (the services API, port 6544 by
-  default). v36 has passed the read-only checks against a real v36.0 backend, but hasn't been tried from the app yet.
+  default). v36.0 has been tried from the app on an Apple TV and an
+  iPhone: connecting, browsing and playback work.
   Other MythTV versions are refused with a message saying so; see "Adding a backend version".
 - To build: a Mac with **Xcode 27** (Swift 6 language mode). Package tests run on macOS 15 or
   later.
