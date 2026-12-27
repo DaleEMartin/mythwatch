@@ -412,7 +412,10 @@ App Store build.
   target `MythwatchDemo`, Try the Demo / Leave the Demo / Demo badge (SPEC §6.4 "Demo rules", §7
   "Demo"), a tvOS UI test that drives the real app through the demo. The UI test found a crash:
   pages called `makeArtwork()` in `body`, which runs once more after the session goes; all six pages
-  now make it on appear. Build number 2, not yet uploaded.
+  now make it on appear. Build 0.3 (2) uploaded 2026-12-25.
+- **Public TestFlight beta** (2026-12-27): 0.3 (2) passed beta review; the external group
+  "Testers" has a public link, given in README "Try the beta". Apple TV only; the iPhone app is
+  not on TestFlight. Builds expire 90 days after upload.
 - **Nominated recording for M6-7** (owner, 2026-11-21: "pick any Pawn Stars episode", may be
   deleted at the end): recording id **3774**, *Pawn Stars*, "Man. Make. Fire." (DEFY, recorded
   2026-11-16 06:00 UTC, group Default). Found by GET: two breaks (13:54-15:54, 30:06-30:30), not

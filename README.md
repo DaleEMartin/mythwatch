@@ -20,6 +20,25 @@ An iPhone and iPad version is being built in the same project (the **MythwatchPh
 `docs/TASKS.md` Milestone 6). It has the same screens and player, laid out for touch, and has been
 tried on one iPhone against the owner's backend; not yet on a real iPad.
 
+## Try the beta
+
+The Apple TV app is in public beta on TestFlight:
+**[Join the Mythwatch beta](https://testflight.apple.com/join/1ptqmM5v)**.
+
+1. On your Apple TV, install **TestFlight** from the App Store.
+2. Open the link above on an iPhone or iPad signed in to the same Apple Account, and accept the
+   invitation in TestFlight there.
+3. Back on the Apple TV, open TestFlight and install Mythwatch.
+4. Open Mythwatch and enter your backend's address, or pick it from the list if it was found on
+   your network.
+
+You need a MythTV v35 or v36 backend on your home network. Without one, choose **Try the Demo**
+on the first screen to look around with sample recordings.
+
+To report a problem, use **Send Feedback** in TestFlight, or
+[open an issue](https://github.com/DaleEMartin/mythwatch/issues). The iPhone and iPad version
+isn't on TestFlight yet.
+
 ## Requirements
 
 - An Apple TV running **tvOS 26** or later.
