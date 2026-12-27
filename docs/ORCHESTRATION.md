@@ -416,6 +416,11 @@ App Store build.
 - **Public TestFlight beta** (2026-12-27): 0.3 (2) passed beta review; the external group
   "Testers" has a public link, given in README "Try the beta". Apple TV only; the iPhone app is
   not on TestFlight. Builds expire 90 days after upload.
+- **iPhone build for TestFlight** (2026-12-27): build number 3 (both apps). A phone UI test drives
+  the real demo (`testTheDemoPlaysTheClipAndCanBeLeft`); the phone suite (13 tests) passes on an
+  iPhone 18 Pro and an iPad Air 11-inch simulator. Release archive 0.3 (3) for iOS checked, not yet
+  uploaded: the owner adds the iOS platform to the App Store Connect record first
+  (`docs/EXTERNAL-BETA.md` "The iPhone and iPad app").
 - **Nominated recording for M6-7** (owner, 2026-11-21: "pick any Pawn Stars episode", may be
   deleted at the end): recording id **3774**, *Pawn Stars*, "Man. Make. Fire." (DEFY, recorded
   2026-11-16 06:00 UTC, group Default). Found by GET: two breaks (13:54-15:54, 30:06-30:30), not

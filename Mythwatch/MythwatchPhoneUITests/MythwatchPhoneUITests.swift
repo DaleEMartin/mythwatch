@@ -243,4 +243,70 @@ final class MythwatchPhoneUITests: XCTestCase {
         app.buttons["player.close"].tap()
         XCTAssertTrue(app.staticTexts["detail.title"].waitForExistence(timeout: 5))
     }
+
+    /// The built-in demo, through the real composition (no fakes): Try the Demo, the film resumes
+    /// inside a break and plays the bundled clip, then Settings › Leave the Demo goes back.
+    func testTheDemoPlaysTheClipAndCanBeLeft() throws {
+        app = XCUIApplication()
+        app.launchArguments = []
+        app.launch()
+        let onboarding = app.otherElements["onboarding.screen"]
+        let library = app.scrollViews["library.screen"]
+        XCTAssertTrue(onboarding.waitForExistence(timeout: 10) || library.waitForExistence(timeout: 5))
+        if !onboarding.exists {
+            // An earlier run left something saved: only the demo may be left from here.
+            try XCTSkipUnless(app.staticTexts["demo.badge"].waitForExistence(timeout: 5),
+                              "a real backend is saved in this simulator")
+            leaveTheDemo()
+        }
+        XCTAssertTrue(onboarding.waitForExistence(timeout: 10))
+        attachScreenshot("demo-1-onboarding")
+
+        let tryDemo = app.buttons["onboarding.demo"]
+        for _ in 0..<4 where !(tryDemo.exists && tryDemo.isHittable) { onboarding.swipeUp() }
+        tryDemo.tap()
+        XCTAssertTrue(library.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["demo.badge"].exists)
+        sleep(1)  // the stills load from the bundle
+        attachScreenshot("demo-2-library")
+
+        let film = app.buttons["card.continueWatching.209"]
+        XCTAssertTrue(film.waitForExistence(timeout: 5))
+        for _ in 0..<4 where !film.isHittable { film.swipeLeft() }
+        film.tap()
+        XCTAssertTrue(app.staticTexts["detail.title"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["detail.title"].label, "The Long Voyage")
+        app.buttons["detail.start.resume"].tap()
+
+        XCTAssertTrue(app.otherElements["player.screen"].waitForExistence(timeout: 5))
+        let skipped = app.staticTexts["player.banner.skippedText"]
+        XCTAssertTrue(skipped.waitForExistence(timeout: 15), "the first break was skipped")
+        // How much was skipped depends on where real playback was when the skip came.
+        XCTAssertTrue(skipped.label.hasPrefix("Skipped commercials"))
+        sleep(2)  // let a few frames of the clip play
+        attachScreenshot("demo-3-player")
+
+        // The controls fade on a timer: wait for that, then a tap brings them back steadily.
+        let close = app.buttons["player.close"]
+        let hidden = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: close)
+        wait(for: [hidden], timeout: 10)
+        app.otherElements["player.surface"].tap()
+        XCTAssertTrue(close.waitForExistence(timeout: 3))
+        close.tap()
+        XCTAssertTrue(app.staticTexts["detail.title"].waitForExistence(timeout: 5))
+        leaveTheDemo()
+        XCTAssertTrue(onboarding.waitForExistence(timeout: 10))
+    }
+
+    /// The Settings tab, then Leave the Demo.
+    private func leaveTheDemo() {
+        // iPhone: the tab bar at the bottom. iPad: the tabs at the top, not reported as a tab bar.
+        let tab = app.tabBars.buttons["Settings"]
+        (tab.exists ? tab : app.buttons["Settings"].firstMatch).tap()
+        let leave = app.buttons["settings.leaveDemo"]
+        for _ in 0..<4 where !(leave.exists && leave.isHittable) { app.swipeUp() }
+        XCTAssertTrue(leave.waitForExistence(timeout: 5), "Settings shows Leave the Demo")
+        attachScreenshot("demo-4-settings")
+        leave.tap()
+    }
 }

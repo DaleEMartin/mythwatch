@@ -125,6 +125,31 @@ Claude shows you the change, and pushes it only after you say so.
 
 ---
 
+## The iPhone and iPad app
+
+The iPhone app has the same bundle id as the Apple TV app (`com.daleemartin.Mythwatch`), so it
+goes into the same App Store Connect record as a second platform. Testers then get one Mythwatch
+in TestFlight, on whichever devices they have. Its first build goes through beta review too.
+
+1. **Add the iOS platform (you, once).** In App Store Connect › Apps › Mythwatch, click
+   **Add Platform** (next to the platform names at the top left, or under the "+" by "tvOS App")
+   and choose **iOS**. Nothing else needs filling in for TestFlight. An upload made before this
+   step is refused.
+2. **Upload (Claude, after your OK).** The archive of 0.3 (3) for iPhone and iPad is built and
+   checked. It runs on iPad too; the UI tests pass on an iPad simulator, but it hasn't been
+   tried on a real iPad.
+3. **Wait for processing.** It's the same as for the Apple TV, but look under **iOS Builds**.
+4. **Try it on your iPhone (optional).** Add 0.3 (3) to your internal group, then install it
+   from TestFlight on the phone.
+5. **Check Test Information.** It's shared between platforms, but open it under iOS and check
+   the description and review notes are still there. The review notes say "Siri Remote" nowhere,
+   so they suit both.
+6. **Submit.** Open the **Testers** group, add build 0.3 (3) under Builds, paste the same
+   **What to Test** text, and click **Submit for Review**.
+7. **After approval:** the public link doesn't change. People who open it on an iPhone or iPad
+   get the iPhone app. Tell Claude, and it will change the README's last line ("The iPhone and
+   iPad version isn't on TestFlight yet").
+
 ## Afterwards: new builds
 
 - **Builds of 0.3** (3, 4 …): Claude uploads each one when you say so. You add it to the
